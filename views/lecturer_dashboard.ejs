@@ -1,0 +1,52 @@
+<%- include('partial/header') %>
+<%- include('partial/nav') %>
+
+<div class="container mb-5">
+    <h4 class="mb-3">Lecturer Dashboard - Evaluate Society Impact & Supervise</h4>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h6 class="mb-0">Projects Assigned to You by HOD</h6>
+        </div>
+        <div class="card-body">
+            <% if (assignedProjects.length === 0) { %>
+                <p class="text-muted mb-0">No projects have been assigned to you by the HOD yet.</p>
+            <% } %>
+
+            <% assignedProjects.forEach(p => { %>
+                <div class="border rounded p-3 mb-3 bg-white">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold mb-0"><%= p.ProjectName %> (<%= p.ProjectCode %>) — Student: <%= p.StudentRegNumber %></h6>
+                        <span class="badge bg-info text-dark"><%= p.Status %></span>
+                    </div>
+                    <p class="small mb-1"><strong>Problem:</strong> <%= p.ProjectProblems %></p>
+                    <p class="small mb-1"><strong>Proposed Solution:</strong> <%= p.ProjectSolutions %></p>
+                    <p class="small mb-2"><strong>Abstract:</strong> <%= p.ProjectAbstract %></p>
+
+                    <% if (p.Status === 'Completed') { %>
+                        <div class="alert alert-success py-2 small">
+                            <strong>Completed Submission:</strong> Book: <%= p.ProjectDissertation %> | Source Code: <%= p.ProjectSourceCodes %> | Note: <%= p.StudentMessage %>
+                        </div>
+                    <% } %>
+
+                    <form action="/lecturer/review/<%= p.ProjectCode %>" method="POST" class="row g-2 align-items-center">
+                        <div class="col-md-6">
+                            <input type="text" name="SocietyImpactNote" class="form-control form-control-sm" value="<%= p.SocietyImpactNote %>" placeholder="Evaluate importance to society & feedback..." required>
+                        </div>
+                        <div class="col-md-3">
+                            <select name="Status" class="form-select form-select-sm" required>
+                                <option value="Approved" <%= p.Status === 'Approved' ? 'selected' : '' %>>Important to Society - Approve</option>
+                                <option value="Rejected" <%= p.Status === 'Rejected' ? 'selected' : '' %>>Not Important - Reject</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-sm btn-success w-100">Save Decision</button>
+                        </div>
+                    </form>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</div>
+
+<%- include('partial/footer') %>

@@ -1,0 +1,75 @@
+<%- include('partial/header') %>
+<%- include('partial/nav') %>
+
+<div class="container my-4" style="max-width: 600px;">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white text-center">
+            <h5 class="mb-0">Create Account (Student / Lecturer / HOD)</h5>
+        </div>
+        <div class="card-body p-4">
+            <% if (error) { %>
+                <div class="alert alert-danger"><%= error %></div>
+            <% } %>
+            <form action="/register" method="POST">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Role</label>
+                        <select name="Role" class="form-select" required>
+                            <option value="Student">Student</option>
+                            <option value="Lecturer">Lecturer (Supervisor)</option>
+                            <option value="HOD">HOD (Head of Department)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Reg Number / Staff ID</label>
+                        <input type="text" name="UserId" class="form-control" placeholder="24RP02955" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">First Name</label>
+                        <input type="text" name="FirstName" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Last Name</label>
+                        <input type="text" name="LastName" class="form-control" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Gender</label>
+                        <select name="Gender" class="form-select" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Program Option</label>
+                        <select name="OptionCode" class="form-select" required>
+                            <% options.forEach(opt => { %>
+                                <option value="<%= opt.OptionCode %>"><%= opt.OptionName %> (<%= opt.OptionCode %>)</option>
+                            <% }) %>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input type="email" name="Email" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Phone Number</label>
+                        <input type="text" name="PhoneNumber" class="form-control" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Password</label>
+                    <input type="password" name="Password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include('partial/footer') %>

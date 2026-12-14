@@ -1,0 +1,58 @@
+<%- include('partial/header') %>
+<%- include('partial/nav') %>
+
+<div class="container mb-5">
+    <h4 class="mb-3">HOD Dashboard - Assign Supervisors (<%= user.optionCode %>)</h4>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h6 class="mb-0">Student Project Proposals</h6>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Code</th>
+                        <th>Student RegNo</th>
+                        <th>Project Name</th>
+                        <th>Problem & Solution</th>
+                        <th>Status</th>
+                        <th>Assign Lecturer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (proposals.length === 0) { %>
+                        <tr><td colspan="6" class="text-center text-muted">No project proposals submitted yet.</td></tr>
+                    <% } %>
+                    <% proposals.forEach(p => { %>
+                    <tr>
+                        <td><%= p.ProjectCode %></td>
+                        <td><%= p.StudentRegNumber %></td>
+                        <td class="fw-semibold"><%= p.ProjectName %></td>
+                        <td class="small">
+                            <strong>Problem:</strong> <%= p.ProjectProblems %><br>
+                            <strong>Solution:</strong> <%= p.ProjectSolutions %>
+                        </td>
+                        <td><span class="badge bg-secondary"><%= p.Status %></span></td>
+                        <td>
+                            <form action="/hod/assign/<%= p.ProjectCode %>" method="POST" class="d-flex gap-2">
+                                <select name="SupervisorEmail" class="form-select form-select-sm" required>
+                                    <option value="">Select Lecturer...</option>
+                                    <% lecturers.forEach(lec => { %>
+                                        <option value="<%= lec.SupervisorEmail %>" <%= lec.ProjectCode === p.ProjectCode ? 'selected' : '' %>>
+                                            <%= lec.SpervisorFirstName %> <%= lec.SpervisorLastName %>
+                                        </option>
+                                    <% }) %>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-primary">Assign</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<%- include('partial/footer') %>
